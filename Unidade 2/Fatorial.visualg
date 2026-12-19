@@ -1,0 +1,42 @@
+algoritmo "Pizza"
+
+var
+//Entrada de dados
+  numero: inteiro
+//Tratamento de dados
+  resultado: inteiro
+//Saída de dados
+  controlador: inteiro
+  fatorial: inteiro
+
+inicio
+
+//Entrada de dados
+  numero <- -1
+  enquanto (numero < 0) faca
+    escreval("Digite um número inteiro positivo:")
+    leia(numero)
+    se (numero < 0) entao
+      escreval("O número não pode ser negativo")
+    fimse
+  fimenquanto 
+
+//Saída de dados
+  se (numero = 0) entao
+    escreval("-----RESULTADO-----")
+    escreva("0! = 1")
+  senao
+    se (numero > 170) entao
+      escreva("Esse número ultrapassa a representação numérica dos computadores.")
+    senao
+      resultado <- 1
+      para controlador de 2 ate numero faca
+      fatorial <- resultado * controlador
+      resultado <- fatorial
+    fimpara
+    escreval("-----RESULTADO-----")
+    escreva(numero, "! = ", resultado)
+    fimse
+  fimse
+
+fimalgoritmo

@@ -1,0 +1,48 @@
+algoritmo "Amo cachorros"
+
+var
+  //Entrada de dados
+  atual, anterior, LimiteFibonnaci: inteiro
+
+  //Saída de dados
+  proximo, controlador: inteiro
+
+inicio
+
+  //Entrada de dados
+  anterior <- 0
+  atual <- 1
+  LimiteFibonnaci <- -1
+  enquanto (LimiteFibonnaci < 0) faca
+    escreval("Escreva o limite do calculo da Sequência de Fibonnaci:")
+    leia(LimiteFibonnaci)
+    se (LimiteFibonnaci < 0) entao
+      escreval("O limite do calculo da Sequência de Fibonnaci não pode ser negativo!!")
+    fimse
+  fimenquanto
+
+  //Saída de dados
+  se (LimiteFibonnaci = 1) entao
+    escreva("0")
+  senao
+    se (LimiteFibonnaci = 2) entao
+      escreva("0, 1, ")
+    senao
+      se (LimiteFibonnaci > 2) entao
+        escreva("0, 1, ")
+      fimse
+    fimse
+  fimse
+  para controlador de 3 ate LimiteFibonnaci faca
+    proximo <- anterior + atual
+    se (LimiteFibonnaci > controlador) entao
+      escreva(proximo, ", ")
+    fimse
+    se (controlador = LimiteFibonnaci) entao
+      escreva(proximo, "...")
+    fimse
+    anterior <- atual
+    atual <- proximo
+  fimpara
+
+fimalgoritmo

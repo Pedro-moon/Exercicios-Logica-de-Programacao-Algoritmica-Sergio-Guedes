@@ -1,0 +1,66 @@
+algoritmo  "Pequeno Príncipe"
+
+var
+//Entrada de dados
+  NomeComodo: vetor [0..6] de caractere
+  largura, comprimento: real
+//Tratamento de dados
+  continuar: caractere
+  AreaComodo: vetor [0..6] de real
+  IndiceNomeComodo, IndiceAreaComodo: inteiro
+  QuantidadeComodo: inteiro
+  SomaArea: real
+//Saída de dados
+  controlador: inteiro
+
+inicio
+
+  continuar <- "s"
+  largura <- -1
+  comprimento <- -1
+  QuantidadeComodo <- 0
+  IndiceNomeComodo <- 0
+  IndiceAreaComodo <- 0
+  SomaArea <- 0
+//Entrada de dados
+  enquanto (continuar = "s" e QuantidadeComodo < 7) faca
+    escreval("Digite o nome do cômodo:")
+    leia(NomeComodo[IndiceNomeComodo])
+    enquanto (largura < 0) faca
+      escreval("Digite a largura do(a) ", NomeComodo[IndiceNomeComodo], ":")
+      leia(largura)
+      se (largura < 0) entao
+        escreval("A largura não pode ser negativa!")
+      fimse
+    fimenquanto
+    enquanto (comprimento < 0) faca
+      escreval("Digite o comprimento do(a) ", NomeComodo[IndiceNomeComodo], ":")
+      leia(comprimento)
+      se (comprimento < 0) entao
+        escreval("O comprimento não pode ser negativo!")
+      fimse
+    fimenquanto
+//Tratamento de dados
+    QuantidadeComodo <- QuantidadeComodo + 1
+    IndiceNomeComodo <- IndiceNomeComodo + 1
+    AreaComodo[IndiceAreaComodo] <- largura * comprimento
+    SomaArea <- SomaArea + AreaComodo[IndiceAreaComodo]
+    IndiceAreaComodo <- IndiceAreaComodo + 1
+    largura <- -1
+    comprimento <- -1
+    escreval("Gostaria de calcular a área de mais um cômodo? (s/n):")
+    leia(continuar)
+    enquanto (continuar <> "s" e continuar <> "n") faca
+      escreval("Valor inválido!! Digite s ou n.")
+      escreval("Gostaria de calcular a área de mais um cômodo? (s/n):")
+      leia(continuar)
+    fimenquanto
+  fimenquanto
+//Saída de dados
+  escreval("-----RESULTADOS-----")
+  para controlador de 0 ate (QuantidadeComodo - 1) faca
+    escreval("Área do ", NomeComodo[controlador], ": ", AreaComodo[controlador]:0:2, "m²")
+  fimpara
+  escreval("Total da área residencial: ", SomaArea:0:2, "m²")
+
+fimalgoritmo

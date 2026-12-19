@@ -1,0 +1,109 @@
+algoritmo "Steven"
+
+var
+//Entrada de dados
+  numero: inteiro
+  continuar: caractere
+
+//Tratamento de dados
+  ContadorPositivo, MediaPositivosSoma: inteiro
+  ContadorPar, MediaParSoma: inteiro
+  ContadorImpar, MediaImparSoma: inteiro
+  ContadorImpar3, MediaImpar3Soma: inteiro
+  MediaPositivos, MediaPar, MediaImpar, MediaImpar3: real
+
+inicio
+
+//Entrada de dados
+  continuar <- "s"
+  ContadorPositivo <- 0
+  MediaPositivosSoma <- 0
+  ContadorPar <- 0
+  MediaParSoma <- 0
+  ContadorImpar <- 0
+  MediaImparSoma <- 0
+  ContadorImpar3 <- 0
+  MediaImpar3Soma <- 0
+  enquanto (continuar = "s") faca
+    escreval("Digite um número inteiro qualquer:")
+    leia(numero)
+
+//Tratamento de dados
+    se (numero > 0) entao
+      ContadorPositivo <- ContadorPositivo + 1
+      MediaPositivosSoma <- MediaPositivosSoma + numero
+    fimse
+    se (numero mod 2 = 0) entao
+      ContadorPar <- ContadorPar + 1
+      MediaParSoma <- MediaParSoma + numero
+    fimse
+    se (numero mod 2 <> 0) entao
+      ContadorImpar <- ContadorImpar + 1
+      MediaImparSoma <- MediaImparSoma + numero
+    fimse
+    se (numero mod 2 <> 0 e numero mod 3 = 0) entao
+      ContadorImpar3 <- ContadorImpar3 + 1
+      MediaImpar3Soma <- MediaImpar3Soma + numero
+    fimse
+
+    escreval("Gostaria de adicionar mais um número? (s/n):")
+    leia(continuar)
+    enquanto (continuar <> "s" e continuar <> "n") faca
+      se (continuar <> "s" e continuar <> "n") entao
+        escreval("Valor inválido!! Digite s ou n")
+        escreval("Gostaria de adicionar mais um número? (s/n):")
+        leia(continuar)
+      fimse
+    fimenquanto
+  fimenquanto
+  se (ContadorPositivo > 0) entao
+    MediaPositivos <- MediaPositivosSoma / ContadorPositivo
+  fimse
+  se (ContadorPar > 0) entao
+    MediaPar <- MediaParSoma / ContadorPar
+  fimse
+  se (ContadorImpar > 0) entao
+    MediaImpar <- MediaImparSoma / ContadorImpar
+  fimse
+  se (ContadorImpar3 > 0) entao
+    MediaImpar3 <- MediaImpar3Soma / ContadorImpar3
+  fimse
+
+//Saída de dados
+  escreval("-----Resultados-----")
+  se (ContadorPositivo > 0) entao
+    escreval("Quantidade de números positivos: ", ContadorPositivo)
+  senao
+    escreval("Quantidade de números positivos: 0")
+  fimse
+  se (ContadorPar > 0) entao
+    escreval("Quantidade de números pares: ", ContadorPar)
+  senao
+    escreval("Quantidade de números pares: 0")
+  fimse
+  se (ContadorImpar > 0) entao
+    escreval("Quantidade de números ímpares: ", ContadorImpar)
+  senao
+    escreval("Quantidade de números ímpares: 0")
+  fimse
+  se (ContadorImpar3 > 0) entao
+    escreval("Quantidade números ímpares divisiveis por 3: ", ContadorImpar3)
+  senao
+    escreval("Quantidade de números ímpares divisiveis por 3: 0")
+  fimse
+
+  escreval("-----Média-----")
+  se (ContadorPositivo > 0) entao
+    escreval("Média dos números positivos: ", MediaPositivos)
+  fimse
+  se (ContadorPar > 0) entao
+    escreval("Média dos números pares: ", MediaPar)
+  fimse
+  se (ContadorImpar > 0) entao
+    escreval("Média dos números ímpares: ", MediaImpar)
+  fimse
+  se (ContadorImpar3 > 0) entao
+    escreval("Média dos números ímpares divisiveis por 3: ", MediaImpar3)
+  fimse
+
+fimalgoritmo

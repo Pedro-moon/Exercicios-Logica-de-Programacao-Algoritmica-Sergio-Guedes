@@ -1,0 +1,80 @@
+algoritmo "salada de 90 reais"
+
+var
+//Entrada de dados
+  SexoCandidato: caractere
+  IdadeCandidato: inteiro
+  continuar: caractere
+  MulherExperiente: caractere
+  
+//Tratamento de dados
+  homem, mulher: inteiro
+  IdadeMediaHomem1, IdadeMediaMulherExperiente1: real
+  MulherExperienteContador: inteiro
+  Homem3545Contador: inteiro
+  menor: inteiro
+
+inicio
+
+//Entrada de dados
+  continuar <- "s"
+  homem <- 0
+  mulher <- 0
+  IdadeMediaHomem1 <- 0
+  IdadeMediaMulherExperiente1 <- 0
+  Homem3545Contador <- 0
+  enquanto (continuar = "s") faca
+    MulherExperiente <- "n"
+    escreval("Digite o sexo do candidato (f/m):")
+    leia(SexoCandidato)
+    se (SexoCandidato = "f") entao
+      escreval("A candidata tem experiência? (s/n):")
+      leia(MulherExperiente)
+    fimse
+    escreval("Digite a idade do candidato:")
+    leia(IdadeCandidato)
+
+//Tratamento de dados
+    se (SexoCandidato = "m") entao
+      homem <- homem + 1
+      IdadeMediaHomem1 <- IdadeMediaHomem1 + IdadeCandidato
+    fimse
+    se (SexoCandidato = "f") entao
+      mulher <- mulher + 1
+    fimse
+    se (SexoCandidato = "f" e MulherExperiente = "s") entao
+      IdadeMediaMulherExperiente1 <- IdadeMediaMulherExperiente1 + IdadeCandidato
+      MulherExperienteContador <- MulherExperienteContador + 1
+    fimse
+    se (SexoCandidato = "m" e IdadeCandidato >= 35 e IdadeCandidato <= 45) entao
+      Homem3545Contador <- Homem3545Contador + 1
+    fimse
+    se (mulher = 1 e MulherExperiente = "s") entao
+      menor <- IdadeCandidato
+    fimse
+    se (SexoCandidato = "f" e MulherExperiente = "s") entao
+      se (IdadeCandidato < menor) entao
+        menor <- IdadeCandidato
+      fimse
+    fimse
+    escreval("Gostaria de cadastrar outro candidato? (s/n):")
+    leia(continuar)
+  fimenquanto
+
+//Saída de dados
+  escreval("Número de candidatos femininos: ", mulher)
+  escreval("Número de candidatos masculinos: ", homem)
+  se (homem > 0) entao
+    escreval("Idade Média dos homens candidatos: ", IdadeMediaHomem1 / homem)
+  fimse
+  se (MulherExperienteContador > 0) entao
+    escreval("Idade média das mulheres candidatas experientes: ", IdadeMediaMulherExperiente1 / MulherExperienteContador)
+  fimse
+  se (homem > 0) entao
+    escreval("Porcentagem dos homens candidatos entre 35 a 45 anos: ", Homem3545Contador / homem * 100)
+  fimse
+  se (MulherExperienteContador > 0) entao
+    escreva("Menor idade entre as mulheres com experiência na função: ", menor)
+  fimse
+
+fimalgoritmo

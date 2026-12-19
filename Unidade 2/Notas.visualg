@@ -1,0 +1,130 @@
+algoritmo "Notas de alunos"
+
+var
+  //Entrada de dados
+  CodigoAluno: vetor [0..74] de inteiro
+  NotaAluno: real
+
+  //Tratamento de dados
+  continuar: caractere
+  QuantidadeAlunos: inteiro
+  IndiceCodigoAtual: inteiro
+  MediaSomaE, MediaSomaD, MediaSomaC, MediaSomaB, MediaSomaA: real
+  QuantidadeAlunosE, QuantidadeAlunosD, QuantidadeAlunosC, QuantidadeAlunosB, QuantidadeAlunosA: inteiro
+  MediaE, MediaD, MediaC, MediaB, MediaA: real
+
+inicio
+
+  continuar <- "s"
+  CodigoAluno[IndiceCodigoAtual] <- -1
+  NotaAluno <- -1
+  QuantidadeAlunos <- 0
+  IndiceCodigoAtual <- 0
+  MediaSomaE <- 0
+  QuantidadeAlunosE <- 0
+  MediaSomaD <- 0
+  QuantidadeAlunosD <- 0
+  MediaSomaC <- 0
+  QuantidadeAlunosC <- 0
+  MediaSomaB <- 0
+  QuantidadeAlunosB <- 0
+  MediaSomaA <- 0
+  QuantidadeAlunosA <- 0
+  //Entrada de dados
+  //Código do aluno
+  enquanto (continuar = "s" e QuantidadeAlunos < 75) faca
+    enquanto (CodigoAluno[IndiceCodigoAtual] <= 0) faca
+      escreval("Digite o código do aluno:")
+      leia(CodigoAluno[IndiceCodigoAtual])
+      se (CodigoAluno[IndiceCodigoAtual] < 0) entao
+        escreval("Valor inválido!! O código do aluno não pode ser negativo.")
+      fimse
+    fimenquanto
+    //Nota do aluno
+    enquanto (NotaAluno < 0 ou NotaAluno > 10) faca
+      escreval("Digite a nota do aluno ", CodigoAluno[IndiceCodigoAtual], ":")
+      leia(NotaAluno)
+      enquanto (NotaAluno < 0 ou NotaAluno > 10) faca
+        se (NotaAluno < 0) entao
+          escreval("Os alunos não podem receber notas negativas.")
+          escreval("Digite a nota do aluno ", CodigoAluno, ":")
+          leia(NotaAluno)
+        fimse
+        se (NotaAluno > 10) entao
+          escreval("Os alunos não podem receber notas maiores que 10.")
+          escreval("Digite a nota do aluno ", CodigoAluno, ":")
+          leia(NotaAluno)
+        fimse
+      fimenquanto
+    fimenquanto
+
+    //Tratamento de dados
+    IndiceCodigoAtual <- IndiceCodigoAtual + 1
+    QuantidadeAlunos <- QuantidadeAlunos + 1
+    se (NotaAluno <= 2.99) entao
+      MediaSomaE <- MediaSomaE + NotaAluno
+      QuantidadeAlunosE <- QuantidadeAlunosE + 1
+    senao
+      se (NotaAluno <= 4.99) entao
+        MediaSomaD <- MediaSomaD + NotaAluno
+        QuantidadeAlunosD <- QuantidadeAlunosD + 1
+      senao
+        se (NotaAluno <= 6.99) entao
+          MediaSomaC <- MediaSomaC + NotaAluno
+          QuantidadeAlunosC <- QuantidadeAlunosC + 1
+        senao
+          se (NotaAluno <= 8.99) entao
+            MediaSomaB <- MediaSomaB + NotaAluno
+            QuantidadeAlunosB <- QuantidadeAlunosB + 1
+          senao
+            se (NotaAluno <= 10) entao
+              MediaSomaA <- MediaSomaA + NotaAluno
+              QuantidadeAlunosA <- QuantidadeAlunosA + 1
+            fimse
+          fimse
+        fimse
+      fimse
+    fimse
+    NotaAluno <- -1
+    escreval("Gostaria de cadastrar mais um aluno? (s/n):")
+    leia(continuar)
+    enquanto (continuar <> "s" e continuar <> "n") faca
+      escreval("Valor Inválido!! Digite s ou n.")
+      escreval("Gostaria de cadastrar mais um aluno? (s/n):")
+      leia(continuar)
+    fimenquanto
+  fimenquanto
+  se (QuantidadeAlunosE > 0) entao
+    MediaE <- MediaSomaE / QuantidadeAlunosE
+  fimse
+  se (QuantidadeAlunosD > 0) entao
+    MediaD <- MediaSomaD / QuantidadeAlunosD
+  fimse
+  se (QuantidadeAlunosC > 0) entao
+    MediaC <- MediaSomaC / QuantidadeAlunosC
+  fimse
+  se (QuantidadeAlunosB > 0) entao
+    MediaB <- MediaSomaB / QuantidadeAlunosB
+  fimse
+  se (QuantidadeAlunosA > 0) entao
+    MediaA <- MediaSomaA / QuantidadeAlunosA
+  fimse
+
+//Saída de dados
+  escreval("-----RESULTADOS QUANTIDADE-----")
+  escreval("Quantidade de alunos com as seguintes notas:")
+  escreval("A: ", QuantidadeAlunosA)
+  escreval("B: ", QuantidadeAlunosB)
+  escreval("C: ", QuantidadeAlunosC)
+  escreval("D: ", QuantidadeAlunosD)
+  escreval("E: ", QuantidadeAlunosE)
+  escreval(" ")
+  escreval("-----RESULTADOS MÉDIA-----")
+  escreval("Média das notas dos aluno para cada conceito:")
+  escreval("A: ", MediaA:0:2)
+  escreval("B: ", MediaB:0:2)
+  escreval("C: ", MediaC:0:2)
+  escreval("D: ", MediaD:0:2)
+  escreval("E: ", MediaE:0:2)
+
+fimalgoritmo

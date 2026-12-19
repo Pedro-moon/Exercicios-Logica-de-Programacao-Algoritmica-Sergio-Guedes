@@ -1,0 +1,94 @@
+algoritmo "Ola"
+
+var
+//Entrada de dados
+  SalarioBruto: real
+  continuar: caractere
+  FuncionarioContador: inteiro
+
+//Tratamento de dados
+  FolhaPagamento: real
+  //Calculo INSS
+  SalarioBase: real
+  //Calculo imposto de renda
+  aliquota, deduzir, CalculoIR: real
+  //Salario liquido e recolher
+    SalarioLiquidoAtual: real
+    IndiceSalarioLiquido: inteiro
+    SalarioLiquido: vetor [0..57] de real
+    IRRecolher: real
+//Saída de dados
+  controlador: inteiro
+
+inicio
+
+//Entrada de dados
+  continuar <- "s"
+  FuncionarioContador <- 0
+  FolhaPagamento <- 0
+  IRRecolher <- 0
+  IndiceSalarioLiquido <- 0
+  enquanto (continuar = "s" e FuncionarioContador <= 58) faca
+    escreval("Digite o salario bruto do ", FuncionarioContador + 1, "° funcionário:")
+    leia(SalarioBruto)
+
+//Tratamento de dados
+    FuncionarioContador <- FuncionarioContador + 1
+    FolhaPagamento <- FolhaPagamento + SalarioBruto
+  //Calculo INSS e plano de saúde
+    se (SalarioBruto <= 911.70) entao
+      SalarioBase <- SalarioBruto - SalarioBruto * (8 / 100) - SalarioBruto * (4.5 / 100)
+    senao
+      se (SalarioBruto <= 1519.50) entao
+        SalarioBase <- SalarioBruto - SalarioBruto * (9 / 100) - SalarioBruto * (4.5 / 100)
+      senao
+        se (SalarioBruto <= 3038.99) entao
+          SalarioBase <- SalarioBruto - SalarioBruto * (11 / 100) - SalarioBruto * (4.5 / 100)
+        senao
+          SalarioBase <- SalarioBruto - 334.29 - SalarioBruto * (4.5 / 100)
+        fimse
+      fimse
+    fimse
+  //Calculo imposto de renda
+    se (SalarioBase >= 1434.60) entao
+      se (SalarioBase <= 2866.70) entao
+        aliquota <- 15 / 100
+        deduzir <- 215.19
+      senao
+        aliquota <- 27.5 / 100
+        deduzir <- 573.52
+      fimse
+    fimse
+    CalculoIR <- SalarioBase * aliquota - deduzir
+      se (CalculoIR < 0) entao
+        CalculoIR <- 0
+      fimse
+    SalarioLiquidoAtual <- SalarioBase - CalculoIR
+    IRRecolher <- IRRecolher + CalculoIR
+    SalarioLiquido[IndiceSalarioLiquido] <- SalarioLiquidoAtual
+    IndiceSalarioLiquido <- IndiceSalarioLiquido + 1
+    CalculoIR <- 0
+    SalarioBase <- 0
+    aliquota <- 0
+    deduzir <- 0
+
+    escreval("Gostaria de cadastrar mais um salário bruto? (s/n):")
+    leia(continuar)
+    enquanto (continuar <> "s" e continuar <> "n") faca
+      escreval("Valor inválido!! Digite s ou n.")
+      escreval("Gostaria de cadastrar mais um salário bruto? (s/n):")
+      leia(continuar)
+    fimenquanto
+  fimenquanto
+
+//Saída de dados
+  escreval(" ")
+  escreval("-----RESULTADOS-----")
+  escreval("Folha de pagamento bruta: R$", FolhaPagamento:0:2)
+  escreval("Total de imposto de renda a receber: R$", IRRecolher:0:2)
+  escreval("Salarios liquidos:")
+  para controlador de 0 ate (IndiceSalarioLiquido - 1) faca
+    escreval("Funcionário ", controlador + 1, ": R$", SalarioLiquido[controlador]:0:2)
+  fimpara
+
+fimalgoritmo

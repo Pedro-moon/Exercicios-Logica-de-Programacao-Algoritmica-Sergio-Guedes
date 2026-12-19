@@ -1,0 +1,50 @@
+algoritmo
+
+var
+  //Entrada de
+  SexoCandidato, MulherExperiente, continuar: caractere
+  IdadeCandidato, MulherExperienteContador, IdadeMediaHomem1, IdadeMediaHomemContador, IdadeHomem3545Contador, SexoFeminino, IdadeMenor: inteiro
+  MulherExperienteIdadeMedia: real
+
+inicio
+
+  //Entrada de dados
+  continuar <- "d"
+  MulherExperienteContador <- 0
+  MulherExperienteIdadeMedia <- 0
+  IdadeMediaHomem1 <- 0
+  IdadeHomem3545Contador <- 0
+  SexoFeminino <- 0
+  enquanto (continuar <> "n") faca
+    escreval("Digite o sexo do candidato (f/m):")
+    leia(SexoCandidato)
+    se (SexoCandidato = "f") entao
+      escreval("A candidata tem experiência? (s/n):")
+      leia(MulherExperiente)
+      se (MulherExperiente = "s") entao
+        MulherExperienteContador <- MulherExperienteContador + 1
+      fimse
+    fimse
+    escreval("Digite a idade do candidato:")
+    leia(IdadeCandidato)
+    se (SexoCandidato = "m") entao
+      IdadeMediaHomem1 <- IdadeMediaHomem1 + IdadeCandidato
+      IdadeMediaHomemContador <- IdadeMediaHomemContador + 1
+    fimse
+    se (SexoCandidato = "f") entao
+      SexoFeminino <- SexoFeminino + 1
+    fimse
+    se (SexoCandidato = "f" e MulherExperiente = "s") entao
+      MulherExperienteIdadeMedia <- MulherExperienteIdadeMedia + IdadeCandidato
+      se (MulherExperienteContador = 1) entao
+        IdadeMenor <- IdadeCandidato
+      fimse
+    fimse
+    se (SexoCandidato = 'm' e IdadeCandidato >= 35 e IdadeCandidato <= 35) entao
+      IdadeHomem3545Contador <- IdadeHomem3545Contador + 1
+    fimse
+    escreval("Quer registrar outro candidato? (s/n):")
+    leia(continuar)
+  fimenquanto
+
+fimalgoritmo

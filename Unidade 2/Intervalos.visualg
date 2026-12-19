@@ -1,0 +1,61 @@
+algoritmo "Ocean Man"
+
+var
+//Entrada de dados
+  numero: real
+
+//Tratamento de dados
+  ContadorIntervalo0259, ContadorIntervalo26509, ContadorIntervalo51759, ContadorIntervalo76100: inteiro
+  NumeroQuantidade: inteiro
+
+//Saída de dados
+  condicao: logico
+
+inicio
+
+//Entrada de dados
+  numero <- 1
+  ContadorIntervalo0259 <- 0
+  ContadorIntervalo26509 <- 0
+  ContadorIntervalo51759 <- 0
+  ContadorIntervalo76100 <- 0
+  NumeroQuantidade <- 0
+  enquanto (numero >= 0) faca
+    escreval("Digite um número inteiro não positivo (Digite um número negativo qualquer para parar):")
+    leia(numero)
+
+//Tratamento de dados
+    se (numero > 0) entao
+      NumeroQuantidade <- NumeroQuantidade + 1
+    fimse
+    se (numero >= 0) entao
+      se (numero <= 25.9) entao
+        ContadorIntervalo0259 <- ContadorIntervalo0259 + 1
+      senao
+        se (numero <= 50.9) entao
+          ContadorIntervalo26509 <- ContadorIntervalo26509 + 1
+        senao
+          se (numero <= 75.9) entao
+            ContadorIntervalo51759 <- ContadorIntervalo51759 + 1
+          senao
+            se (numero <= 100) entao
+              ContadorIntervalo76100 <- ContadorIntervalo76100 + 1
+            fimse
+          fimse
+        fimse
+      fimse
+    fimse
+  fimenquanto
+
+//Saída de dados
+  se (NumeroQuantidade = 0) entao
+    escreva("Nenhum número inteiro não negativo foi inserido.")
+  senao
+    escreval("-----RESULTADOS-----")
+    escreval("Quantidade de números no intervalo de (0 - 25,9): ", ContadorIntervalo0259)
+    escreval("Quantidade de números no intervalo de (26 - 50,9): ", ContadorIntervalo26509)
+    escreval("Quantidade de números no intervalo de (51 - 75,9): ", ContadorIntervalo51759)
+    escreva("Quantidade de números no intervalo de (76 - 100): ", ContadorIntervalo76100)
+  fimse
+
+fimalgoritmo
